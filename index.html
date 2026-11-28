@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tủ Truyện Tương Tác — Đọc Truyện Tranh &amp; Kỹ Năng Sống</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Lớp sticker trang trí nền (hoa, mặt trời, cầu vồng, mây, ong, bướm, lá, sao, trái tim, máy bay giấy) -->
+  <div class="bg-stickers-layer" aria-hidden="true">
+    <!-- Bông hoa hồng cười góc trên trái -->
+    <svg class="bg-sticker sticker-flower-1" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="24" r="18" fill="#FF9EBB" />
+      <circle cx="94" cy="49" r="18" fill="#FFB3C9" />
+      <circle cx="81" cy="89" r="18" fill="#FF9EBB" />
+      <circle cx="39" cy="89" r="18" fill="#FFB3C9" />
+      <circle cx="26" cy="49" r="18" fill="#FF9EBB" />
+      <circle cx="60" cy="60" r="19" fill="#FFD54F" />
+      <circle cx="54" cy="56" r="2.6" fill="#5D4037" />
+      <circle cx="66" cy="56" r="2.6" fill="#5D4037" />
+      <path d="M54 64C56.5 67 63.5 67 66 64" stroke="#5D4037" stroke-width="2.6" stroke-linecap="round" />
+    </svg>
+
+    <!-- Mặt trời rạng rỡ góc trên trái-giữa -->
+    <svg class="bg-sticker sticker-sun-1" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="24" fill="#FFD54F" stroke="#FFA000" stroke-width="3" />
+      <path d="M50 8V18M50 82V92M8 50H18M82 50H92M20 20L27 27M73 73L80 80M80 20L73 27M27 73L20 80" stroke="#FFB300" stroke-width="4" stroke-linecap="round" />
+      <circle cx="43" cy="47" r="2.3" fill="#5D4037" />
+      <circle cx="57" cy="47" r="2.3" fill="#5D4037" />
+      <path d="M44 55C46.5 58 53.5 58 56 55" stroke="#5D4037" stroke-width="2.3" stroke-linecap="round" />
+    </svg>
+
+    <!-- Đám mây xanh pastel phía trên phải -->
+    <svg class="bg-sticker sticker-cloud-1" viewBox="0 0 160 90" fill="none">
+      <path d="M36 74H124C139.5 74 150 63.5 150 49.5C150 36.8 140.4 26.8 128 25.5C123.5 12.2 110.8 4 95.5 4C77.8 4 63.4 16.5 60.8 33C57.6 31.6 54 30.8 50.2 30.8C35.2 30.8 23 42.6 23 57.2C23 67.2 28.6 74 36 74Z" fill="#DDF2FF" stroke="#90CAF9" stroke-width="3" />
+    </svg>
+
+    <!-- Cầu vồng mini pastel phía trên phải -->
+    <svg class="bg-sticker sticker-rainbow-1" viewBox="0 0 130 85" fill="none">
+      <path d="M18 70C18 41 39 20 65 20C91 20 112 41 112 70" stroke="#FF8A80" stroke-width="9" stroke-linecap="round" />
+      <path d="M27 70C27 46 44 29 65 29C86 29 103 46 103 70" stroke="#FFD54F" stroke-width="9" stroke-linecap="round" />
+      <path d="M36 70C36 51 49 38 65 38C81 38 94 51 94 70" stroke="#81D4FA" stroke-width="9" stroke-linecap="round" />
+      <circle cx="20" cy="70" r="10" fill="#FFFFFF" />
+      <circle cx="110" cy="70" r="10" fill="#FFFFFF" />
+    </svg>
+
+    <!-- Hoa tulip đỏ cam bên trái trên -->
+    <svg class="bg-sticker sticker-tulip-1" viewBox="0 0 90 110" fill="none">
+      <path d="M45 55V98" stroke="#66BB6A" stroke-width="4.5" stroke-linecap="round" />
+      <path d="M45 84C30 82 22 70 28 58C38 62 44 72 45 84Z" fill="#81C784" />
+      <path d="M45 80C60 78 68 66 62 54C52 58 46 68 45 80Z" fill="#A5D6A7" />
+      <path d="M26 32C26 18 35 12 45 24C55 12 64 18 64 32C64 49 56 58 45 58C34 58 26 49 26 32Z" fill="#FF7043" />
+      <path d="M36 22C40 12 50 12 54 22C54 38 50 56 45 56C40 56 36 38 36 22Z" fill="#FFAB91" />
+    </svg>
+
+    <!-- Bông hoa cúc vàng cam bên phải -->
+    <svg class="bg-sticker sticker-flower-2" viewBox="0 0 110 110" fill="none">
+      <ellipse cx="55" cy="18" rx="11" ry="17" fill="#FFF176" />
+      <ellipse cx="55" cy="92" rx="11" ry="17" fill="#FFF176" />
+      <ellipse cx="18" cy="55" rx="17" ry="11" fill="#FFEE58" />
+      <ellipse cx="92" cy="55" rx="17" ry="11" fill="#FFEE58" />
+      <ellipse cx="29" cy="29" rx="12" ry="17" transform="rotate(-45 29 29)" fill="#FFF59D" />
+      <ellipse cx="81" cy="81" rx="12" ry="17" transform="rotate(-45 81 81)" fill="#FFF59D" />
+      <ellipse cx="81" cy="29" rx="12" ry="17" transform="rotate(45 81 29)" fill="#FFF176" />
+      <ellipse cx="29" cy="81" rx="12" ry="17" transform="rotate(45 29 81)" fill="#FFF176" />
+      <circle cx="55" cy="55" r="18" fill="#FF8A65" />
+      <circle cx="55" cy="55" r="11" fill="#FFAB91" opacity="0.55" />
+    </svg>
+
+    <!-- Ngôi sao lấp lánh bên trái giữa -->
+    <svg class="bg-sticker sticker-star-1" viewBox="0 0 80 80" fill="none">
+      <path d="M40 6L49.2 26.8L72 29.4L55 44.8L59.8 67.2L40 55.8L20.2 67.2L25 44.8L8 29.4L30.8 26.8L40 6Z" fill="#FFE082" stroke="#FFB300" stroke-width="3" stroke-linejoin="round" />
+    </svg>
+
+    <!-- Ngôi sao nhỏ cam bên phải giữa -->
+    <svg class="bg-sticker sticker-star-2" viewBox="0 0 70 70" fill="none">
+      <path d="M35 7L42.5 24.5L61 26.8L47 39.2L50.8 58L35 48.5L19.2 58L23 39.2L9 26.8L27.5 24.5L35 7Z" fill="#FFCC80" stroke="#FB8C00" stroke-width="2.5" stroke-linejoin="round" />
+    </svg>
+
+    <!-- Máy bay giấy xanh ngọc -->
+    <svg class="bg-sticker sticker-plane-1" viewBox="0 0 100 80" fill="none">
+      <path d="M8 38L90 10L62 68L43 48L8 38Z" fill="#B2EBF2" stroke="#00ACC1" stroke-width="3" stroke-linejoin="round" />
+      <path d="M90 10L43 48L44 65L54 55" stroke="#00838F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+
+    <!-- Chú ong nhỏ dễ thương -->
+    <svg class="bg-sticker sticker-bee-1" viewBox="0 0 90 80" fill="none">
+      <ellipse cx="38" cy="24" rx="12" ry="16" transform="rotate(-22 38 24)" fill="#E1F5FE" stroke="#81D4FA" stroke-width="2.5" />
+      <ellipse cx="55" cy="24" rx="12" ry="16" transform="rotate(22 55 24)" fill="#E1F5FE" stroke="#81D4FA" stroke-width="2.5" />
+      <ellipse cx="46" cy="48" rx="22" ry="16" fill="#FFD54F" stroke="#5D4037" stroke-width="2.5" />
+      <path d="M39 33V63M50 32V64" stroke="#5D4037" stroke-width="4.5" stroke-linecap="round" />
+      <circle cx="60" cy="45" r="2.2" fill="#5D4037" />
+    </svg>
+
+    <!-- Bông hoa xanh mint nhỏ bên trái -->
+    <svg class="bg-sticker sticker-flower-4" viewBox="0 0 90 90" fill="none">
+      <circle cx="45" cy="20" r="13" fill="#80DEEA" />
+      <circle cx="69" cy="37" r="13" fill="#B2EBF2" />
+      <circle cx="60" cy="65" r="13" fill="#80DEEA" />
+      <circle cx="30" cy="65" r="13" fill="#B2EBF2" />
+      <circle cx="21" cy="37" r="13" fill="#80DEEA" />
+      <circle cx="45" cy="45" r="13" fill="#FFF176" />
+    </svg>
+
+    <!-- Cỏ bốn lá may mắn -->
+    <svg class="bg-sticker sticker-clover-1" viewBox="0 0 90 90" fill="none">
+      <path d="M45 48C45 64 52 76 62 82" stroke="#43A047" stroke-width="3.5" stroke-linecap="round" />
+      <circle cx="33" cy="33" r="14" fill="#A5D6A7" stroke="#66BB6A" stroke-width="2" />
+      <circle cx="57" cy="33" r="14" fill="#81C784" stroke="#66BB6A" stroke-width="2" />
+      <circle cx="33" cy="57" r="14" fill="#81C784" stroke="#66BB6A" stroke-width="2" />
+      <circle cx="57" cy="57" r="14" fill="#A5D6A7" stroke="#66BB6A" stroke-width="2" />
+    </svg>
+
+    <!-- Nhánh lá xanh mát góc dưới trái -->
+    <svg class="bg-sticker sticker-leaf-1" viewBox="0 0 110 110" fill="none">
+      <path d="M22 92C28 60 54 34 90 22" stroke="#66BB6A" stroke-width="4" stroke-linecap="round" />
+      <path d="M35 74C18 68 14 48 28 38C42 42 48 60 35 74Z" fill="#A5D6A7" stroke="#66BB6A" stroke-width="2.5" />
+      <path d="M58 50C46 32 54 14 72 14C78 30 70 46 58 50Z" fill="#C8E6C9" stroke="#66BB6A" stroke-width="2.5" />
+      <path d="M52 60C70 54 88 64 86 80C68 84 54 74 52 60Z" fill="#A5D6A7" stroke="#66BB6A" stroke-width="2.5" />
+    </svg>
+
+    <!-- Bông hoa tím lavender góc dưới phải -->
+    <svg class="bg-sticker sticker-flower-3" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="22" r="15" fill="#CE93D8" />
+      <circle cx="77" cy="41" r="15" fill="#E1BEE7" />
+      <circle cx="67" cy="73" r="15" fill="#CE93D8" />
+      <circle cx="33" cy="73" r="15" fill="#E1BEE7" />
+      <circle cx="23" cy="41" r="15" fill="#CE93D8" />
+      <circle cx="50" cy="50" r="15" fill="#FFF176" />
+    </svg>
+
+    <!-- Đám mây nhỏ dưới giữa phải -->
+    <svg class="bg-sticker sticker-cloud-2" viewBox="0 0 130 76" fill="none">
+      <path d="M28 62H102C115 62 124 53 124 41.5C124 31 116 22.5 105.5 21.5C101.8 10.5 91.2 4 78.5 4C63.8 4 51.8 14.2 49.6 28C47 26.8 44 26.2 40.8 26.2C28.2 26.2 18 36 18 48.2C18 56.5 22.2 62 28 62Z" fill="#FCE4EC" stroke="#F48FB1" stroke-width="2.5" />
+    </svg>
+
+    <!-- Chú bướm xinh phía phải giữa -->
+    <svg class="bg-sticker sticker-butterfly-1" viewBox="0 0 90 80" fill="none">
+      <ellipse cx="28" cy="30" rx="18" ry="15" transform="rotate(-20 28 30)" fill="#FFCCBC" stroke="#FF7043" stroke-width="2.5" />
+      <ellipse cx="62" cy="30" rx="18" ry="15" transform="rotate(20 62 30)" fill="#FFCCBC" stroke="#FF7043" stroke-width="2.5" />
+      <ellipse cx="32" cy="52" rx="13" ry="11" transform="rotate(15 32 52)" fill="#FFE0B2" stroke="#FF8A65" stroke-width="2.5" />
+      <ellipse cx="58" cy="52" rx="13" ry="11" transform="rotate(-15 58 52)" fill="#FFE0B2" stroke="#FF8A65" stroke-width="2.5" />
+      <rect x="42" y="22" width="6" height="38" rx="3" fill="#5D4037" />
+    </svg>
+
+    <!-- Chú bướm xanh nhỏ góc trên phải -->
+    <svg class="bg-sticker sticker-butterfly-2" viewBox="0 0 80 70" fill="none">
+      <ellipse cx="25" cy="26" rx="15" ry="12" transform="rotate(-22 25 26)" fill="#B3E5FC" stroke="#29B6F6" stroke-width="2" />
+      <ellipse cx="55" cy="26" rx="15" ry="12" transform="rotate(22 55 26)" fill="#B3E5FC" stroke="#29B6F6" stroke-width="2" />
+      <ellipse cx="28" cy="46" rx="11" ry="9" transform="rotate(15 28 46)" fill="#E1F5FE" stroke="#4FC3F7" stroke-width="2" />
+      <ellipse cx="52" cy="46" rx="11" ry="9" transform="rotate(-15 52 46)" fill="#E1F5FE" stroke="#4FC3F7" stroke-width="2" />
+      <rect x="37" y="18" width="5" height="34" rx="2.5" fill="#455A64" />
+    </svg>
+
+    <!-- Sticker cuốn sách nhỏ -->
+    <svg class="bg-sticker sticker-book-1" viewBox="0 0 80 70" fill="none">
+      <rect x="10" y="14" width="60" height="44" rx="8" fill="#BBDEFB" stroke="#1E88E5" stroke-width="2.5" />
+      <path d="M40 16V56" stroke="#1E88E5" stroke-width="2.5" />
+      <path d="M18 26H33M18 34H33M47 26H62M47 34H62" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+    </svg>
+
+    <!-- Lấp lánh & Trái tim nhiều vị trí -->
+    <svg class="bg-sticker sticker-sparkle-1" viewBox="0 0 60 60" fill="none">
+      <path d="M30 4L35 25L56 30L35 35L30 56L25 35L4 30L25 25L30 4Z" fill="#81D4FA" />
+    </svg>
+
+    <svg class="bg-sticker sticker-sparkle-2" viewBox="0 0 60 60" fill="none">
+      <path d="M30 4L35 25L56 30L35 35L30 56L25 35L4 30L25 25L30 4Z" fill="#F48FB1" />
+    </svg>
+
+    <svg class="bg-sticker sticker-sparkle-3" viewBox="0 0 60 60" fill="none">
+      <path d="M30 4L35 25L56 30L35 35L30 56L25 35L4 30L25 25L30 4Z" fill="#FFD54F" />
+    </svg>
+
+    <svg class="bg-sticker sticker-heart-1" viewBox="0 0 70 70" fill="none">
+      <path d="M35 58C35 58 10 42 10 24C10 15.8 16.5 10 24 10C29 10 33 12.6 35 16.2C37 12.6 41 10 46 10C53.5 10 60 15.8 60 24C60 42 35 58 35 58Z" fill="#FFCDD2" stroke="#EF5350" stroke-width="2.5" />
+    </svg>
+
+    <svg class="bg-sticker sticker-heart-2" viewBox="0 0 70 70" fill="none">
+      <path d="M35 58C35 58 10 42 10 24C10 15.8 16.5 10 24 10C29 10 33 12.6 35 16.2C37 12.6 41 10 46 10C53.5 10 60 15.8 60 24C60 42 35 58 35 58Z" fill="#F8BBD0" stroke="#EC407A" stroke-width="2.5" />
+    </svg>
+  </div>
+
+  <!-- Thanh điều hướng chính -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand" id="brandLogo" aria-label="Tủ Truyện Tương Tác - Về trang chủ">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="6" width="36" height="32" rx="10" fill="#1E88E5" />
+            <path d="M21 10C17.2 10 13.6 11.1 11 12.8V31.5C13.6 30 17.2 29.1 21 29.1C24.8 29.1 28.4 30 31 31.5V12.8C28.4 11.1 24.8 10 21 10Z" fill="#FFFDF7" />
+            <path d="M21 10V29.1" stroke="#90CAF9" stroke-width="2" stroke-linecap="round" />
+            <!-- Sticker bông hoa nhỏ trên logo -->
+            <circle cx="34" cy="10" r="4" fill="#FF80AB" />
+            <circle cx="39" cy="14" r="4" fill="#FF80AB" />
+            <circle cx="34" cy="18" r="4" fill="#FF80AB" />
+            <circle cx="29" cy="14" r="4" fill="#FF80AB" />
+            <circle cx="34" cy="14" r="3.5" fill="#FFD54F" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Tủ Truyện Tương Tác</span>
+          <span class="brand-sub">Vườn truyện tranh &amp; kỹ năng sống</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Điều hướng chính">
+        <button type="button" class="nav-btn is-active" id="navHomeBtn" data-view="home">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5" />
+          </svg>
+          <span>Trang chủ</span>
+        </button>
+
+        <button type="button" class="nav-btn nav-btn-accent" id="navPublishBtn" data-view="publish">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 8v8M8 12h8" />
+          </svg>
+          <span>Đăng truyện mới</span>
+        </button>
+      </nav>
+
+      <div class="search-box" role="search">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Tìm kiếm theo tên truyện..."
+          aria-label="Tìm kiếm theo tên truyện"
+        />
+        <button type="button" class="search-clear" id="searchClearBtn" aria-label="Xóa từ khóa tìm kiếm" hidden>
+          &times;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- KHU VỰC 1: TRANG CHỦ & PHÂN LOẠI THỂ LOẠI -->
+    <section id="homeView" class="view-section is-visible" aria-labelledby="homeHeroTitle">
+      <div class="container">
+        <div class="hero-banner">
+          <!-- Sticker góc trang trí trong Hero Banner -->
+          <span class="hero-sticker hero-sticker-tl" aria-hidden="true">🌸</span>
+          <span class="hero-sticker hero-sticker-tr" aria-hidden="true">🌈</span>
+          <span class="hero-sticker hero-sticker-bl" aria-hidden="true">🦋</span>
+          <span class="hero-sticker hero-sticker-br" aria-hidden="true">🌼</span>
+
+          <div class="hero-copy">
+            <span class="hero-badge">🌼 Thư viện truyện tranh giáo dục</span>
+            <h1 id="homeHeroTitle">Khám phá thế giới truyện tranh &amp; bài học tương tác sinh động</h1>
+            <p>
+              Đọc những câu chuyện gần gũi, thực hành xử lý tình huống thực tế ngay trên từng trang truyện và tự tay chia sẻ sáng tác mới của bạn.
+            </p>
+          </div>
+          <div class="hero-stats" aria-label="Thống kê nhanh">
+            <div class="stat-pill">
+              <span class="stat-emoji" aria-hidden="true">📚</span>
+              <strong id="statTotalComics">1</strong>
+              <span>Bộ truyện</span>
+            </div>
+            <div class="stat-pill stat-pill-orange">
+              <span class="stat-emoji" aria-hidden="true">💡</span>
+              <strong id="statTotalQuizzes">4</strong>
+              <span>Câu hỏi tình huống</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thanh lọc thể loại -->
+        <div class="category-bar-wrap">
+          <div class="category-bar" id="categoryTabs" role="tablist" aria-label="Lọc theo thể loại truyện">
+            <!-- Render tự động bằng JS -->
+          </div>
+        </div>
+
+        <!-- Trạng thái kết quả & Lưới thẻ truyện -->
+        <div class="section-meta">
+          <p id="resultsSummary" class="results-summary"></p>
+        </div>
+
+        <div class="comic-grid" id="comicGrid" aria-live="polite">
+          <!-- Thẻ truyện render tự động bằng JS -->
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon" aria-hidden="true">🌻</div>
+          <h3>Không tìm thấy truyện phù hợp</h3>
+          <p id="emptyStateMessage">Hãy thử chọn thể loại khác hoặc xóa từ khóa tìm kiếm nhé.</p>
+          <button type="button" class="btn btn-primary" id="resetFilterBtn">Xem tất cả truyện</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 2: TRÌNH ĐỌC TRUYỆN TƯƠNG TÁC -->
+    <section id="readerView" class="view-section" aria-label="Trình đọc truyện tương tác" hidden>
+      <div class="reader-shell" id="readerShell">
+        <!-- Thanh công cụ trên -->
+        <div class="reader-topbar">
+          <div class="reader-topbar-left">
+            <button type="button" class="btn btn-ghost" id="backHomeBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
+              <span>Quay lại Trang chủ</span>
+            </button>
+          </div>
+
+          <div class="reader-title-block">
+            <span class="reader-category-tag" id="readerCategoryTag"></span>
+            <h2 class="reader-comic-title" id="readerComicTitle"></h2>
+          </div>
+
+          <div class="reader-topbar-right">
+            <button type="button" class="btn btn-quiz-cta" id="openQuizBtn" hidden>
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+              <span>Câu hỏi tương tác</span>
+            </button>
+
+            <button type="button" class="btn btn-outline" id="toggleFullscreenBtn" aria-pressed="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+              </svg>
+              <span id="fullscreenBtnLabel">Phóng to trình chiếu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Khung hiển thị trang truyện -->
+        <div class="reader-stage" id="readerStage">
+          <button type="button" class="stage-nav stage-nav-prev" id="stagePrevBtn" aria-label="Trang trước">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+
+          <div class="page-frame" id="pageFrame">
+            <div class="page-loader" id="pageLoader" hidden>
+              <div class="spinner" aria-hidden="true"></div>
+              <span>Đang tải trang truyện...</span>
+            </div>
+            <img id="readerPageImage" class="reader-page-img" src="" alt="Trang truyện" />
+          </div>
+
+          <button type="button" class="stage-nav stage-nav-next" id="stageNextBtn" aria-label="Trang tiếp theo">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Thanh thông báo nổi khi trang có câu hỏi -->
+        <div class="quiz-floating-hint" id="quizFloatingHint" hidden>
+          <div class="quiz-hint-text">
+            <strong>🌟 Trang này có tình huống thực hành!</strong>
+            <span>Thử sức trả lời câu hỏi để mở khóa lời giải thích từ nhóm thực hiện dự án.</span>
+          </div>
+          <button type="button" class="btn btn-quiz-cta" id="floatingQuizBtn">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Câu hỏi tương tác</span>
+          </button>
+        </div>
+
+        <!-- Thanh điều khiển trang dưới -->
+        <div class="reader-controls">
+          <div class="reader-btn-group">
+            <button type="button" class="btn btn-secondary" id="prevPageBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+              <span>Trang trước</span>
+            </button>
+
+            <div class="quick-jump-wrap">
+              <label for="pageSelect" class="sr-only">Chọn nhanh số trang</label>
+              <select id="pageSelect" class="page-select" aria-label="Chọn nhanh số trang"></select>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="nextPageBtn">
+              <span>Trang tiếp theo</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Dải chọn nhanh số trang dạng nút tròn -->
+          <div class="page-dots-bar" id="pageDotsBar" aria-label="Thanh chọn nhanh số trang">
+            <!-- Render tự động bằng JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 3: ĐĂNG TRUYỆN MỚI -->
+    <section id="publishView" class="view-section" aria-labelledby="publishTitle" hidden>
+      <div class="container publish-container">
+        <div class="publish-header">
+          <div>
+            <span class="hero-badge">🌷 Góc sáng tác cộng đồng</span>
+            <h1 id="publishTitle">Đăng truyện mới</h1>
+            <p>Tải lên ảnh bìa, các trang truyện và gắn câu hỏi tình huống vào những trang bạn muốn tương tác với người đọc.</p>
+          </div>
+          <button type="button" class="btn btn-ghost" id="cancelPublishBtn">Quay lại Trang chủ</button>
+        </div>
+
+        <form id="publishForm" class="publish-form" novalidate>
+          <div class="form-card">
+            <h2 class="form-card-title">🌸 1. Thông tin truyện</h2>
+            <div class="form-grid">
+              <div class="form-group form-group-full">
+                <label for="comicTitleInput">Tên truyện <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="comicTitleInput"
+                  required
+                  maxlength="120"
+                  placeholder="Ví dụ: Bí mật khu vườn khoa học"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="comicCategoryInput">Thể loại <span class="required">*</span></label>
+                <select id="comicCategoryInput" required>
+                  <option value="">-- Chọn thể loại --</option>
+                  <option value="Kỹ năng & Bảo vệ bản thân">Kỹ năng &amp; Bảo vệ bản thân</option>
+                  <option value="Khoa học vui">Khoa học vui</option>
+                  <option value="Đời sống học đường">Đời sống học đường</option>
+                  <option value="Sáng tác mới">Sáng tác mới</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="comicAuthorInput">Tác giả <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="comicAuthorInput"
+                  required
+                  maxlength="80"
+                  placeholder="Ví dụ: 1TOPEDT - FIS HCMUS"
+                />
+              </div>
+
+              <div class="form-group form-group-full">
+                <label for="comicDescInput">Mô tả ngắn <span class="required">*</span></label>
+                <textarea
+                  id="comicDescInput"
+                  rows="3"
+                  required
+                  maxlength="320"
+                  placeholder="Giới thiệu ngắn gọn nội dung và thông điệp chính của bộ truyện..."
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h2 class="form-card-title">🖼️ 2. Tải ảnh bìa &amp; các trang truyện</h2>
+            <div class="upload-grid">
+              <div class="upload-box">
+                <label for="coverFileInput" class="upload-label">
+                  <span class="upload-title">Ảnh bìa truyện <span class="required">*</span></span>
+                  <span class="upload-hint">Chọn 1 ảnh (PNG, JPG, WebP)</span>
+                  <input type="file" id="coverFileInput" accept="image/*" required />
+                </label>
+                <div class="cover-preview-wrap" id="coverPreviewWrap" hidden>
+                  <img id="coverPreviewImg" src="" alt="Xem trước ảnh bìa" />
+                  <span class="file-chip" id="coverFileName"></span>
+                </div>
+              </div>
+
+              <div class="upload-box">
+                <label for="pagesFileInput" class="upload-label">
+                  <span class="upload-title">Các trang nội dung truyện <span class="required">*</span></span>
+                  <span class="upload-hint">Chọn nhiều ảnh cùng lúc (tự động sắp xếp theo số thứ tự tên file)</span>
+                  <input type="file" id="pagesFileInput" accept="image/*" multiple required />
+                </label>
+                <div class="pages-preview-meta" id="pagesPreviewMeta" hidden>
+                  <span id="pagesCountText"></span>
+                  <button type="button" class="btn-link-danger" id="clearPagesBtn">Xóa danh sách trang</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pages-preview-grid" id="pagesPreviewGrid" hidden></div>
+          </div>
+
+          <div class="form-card">
+            <div class="form-card-head">
+              <div>
+                <h2 class="form-card-title">🌟 3. Câu hỏi tương tác theo trang (tùy chọn)</h2>
+                <p class="form-card-sub">Gắn câu hỏi trắc nghiệm tình huống và lời giải thích vào số trang bất kỳ.</p>
+              </div>
+              <button type="button" class="btn btn-secondary" id="addQuestionBuilderBtn">
+                + Thêm câu hỏi tương tác
+              </button>
+            </div>
+
+            <div id="questionBuildersList" class="question-builders-list">
+              <div class="empty-questions-note" id="emptyQuestionsNote">
+                Chưa có câu hỏi nào. Bạn có thể bấm <strong>"+ Thêm câu hỏi tương tác"</strong> để gắn câu hỏi vào một trang truyện.
+              </div>
+            </div>
+          </div>
+
+          <div class="form-feedback" id="publishFeedback" role="alert" hidden></div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="resetPublishFormBtn">Làm mới biểu mẫu</button>
+            <button type="submit" class="btn btn-primary btn-lg" id="submitPublishBtn">
+              Đăng truyện ngay
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL CÂU HỎI TƯƠNG TÁC -->
+  <div class="modal-backdrop" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="modal-badge" id="quizPageBadge">Trang 3</span>
+          <h3 id="quizModalTitle">Câu hỏi tình huống</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeQuizModalBtn" aria-label="Đóng khung câu hỏi">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="quiz-question-text" id="quizQuestionText"></p>
+
+        <div class="quiz-options" id="quizOptionsList" role="radiogroup" aria-labelledby="quizQuestionText">
+          <!-- Render đáp án A, B, C, D -->
+        </div>
+
+        <div class="quiz-inline-warning" id="quizWarning" hidden>
+          Vui lòng chọn một phương án trả lời (A, B, C hoặc D) trước khi xem đáp án nhé!
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="checkAnswerBtn">Xem đáp án</button>
+        </div>
+
+        <div class="quiz-result-box" id="quizResultBox" hidden>
+          <div class="quiz-status-banner" id="quizStatusBanner"></div>
+          <div class="quiz-explanation-card">
+            <h4>🌼 Đáp án &amp; Lời giải thích từ nhóm thực hiện dự án</h4>
+            <p class="quiz-correct-line" id="quizCorrectLine"></p>
+            <p class="quiz-explanation-text" id="quizExplanationText"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST THÔNG BÁO -->
+  <div class="toast" id="appToast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>🌸 <strong>Tủ Truyện Tương Tác</strong> — Hỗ trợ đọc truyện tranh &amp; thực hành kỹ năng trực quan trên trình duyệt. ✨</p>
+    </div>
+  </footer>
+
+  <!-- Script theo thứ tự phụ thuộc để chạy được cả qua file:// và http:// -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/reader.js"></script>
+  <script defer src="js/publish.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
